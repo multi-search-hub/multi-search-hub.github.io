@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="View a Multi Search Hub promotional graphic or search-results screenshot at a larger size.">
+<link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico?v=19">
+<title>Image Viewer | Multi Search Hub</title>
+<style>
+:root{color-scheme:dark;--navy:#071b59;--blue:#0866eb;--cyan:#24dfff;--gold:#ffde24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#1254af 0%,#071b59 60%,#031037 100%)}
+.viewer-header{position:sticky;top:0;z-index:2;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,40px);background:#061747f5;border-bottom:1px solid #4896ee66;box-shadow:0 6px 22px #0005}
+.brand{font-size:clamp(16px,2.4vw,22px);font-weight:700;color:#fff;text-decoration:none}
+.close{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 17px;border-radius:12px;border:1px solid #68d8ff;background:#0b56bd;color:#fff;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+.close:hover,.close:focus-visible{background:#1475ed;outline:2px solid #fff;outline-offset:2px}
+.close .x{font-size:24px;line-height:16px}
+main{padding:22px clamp(12px,3vw,40px) 50px;max-width:1800px;margin:0 auto;text-align:center}
+h1{font-size:clamp(20px,3vw,30px);margin:0 0 18px;font-weight:700}
+#full-image{display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:0 auto;border-radius:10px;box-shadow:0 12px 40px #0008;background:#fff}
+.help{font-size:14px;color:#c5dbfb;margin:16px auto 0}
+@media(max-width:560px){.brand{font-size:15px}.close{padding:9px 12px}.close .x{font-size:21px}main{padding-top:14px}}
+</style>
+</head>
+<body>
+<header class="viewer-header"><a class="brand" href="/">Multi Search Hub</a><a class="close" href="/" aria-label="Close enlarged image and return to Multi Search Hub homepage"><span class="x" aria-hidden="true">×</span> Close</a></header>
+<main><h1 id="image-title">Multi Search Hub Image</h1><img id="full-image" alt="Multi Search Hub graphic" decoding="async"><p class="help">Select × Close to return to the homepage.</p></main>
+<script>
+(function(){
+  "use strict";
+  const images={
+    promo:{src:"assets/MSH%20Promo%20v12.png",title:"Multi Search Hub — Free to Start, Pro to Go Further",alt:"Multi Search Hub Pro promotional graphic"},
+    features:{src:"assets/MSH%20Features%20v12.png",title:"Multi Search Hub Pro — Feature Showcase",alt:"Multi Search Hub Pro feature overview"},
+    results:{src:"assets/MSH%20Consolidated%20Results%20Example.png",title:"Multi Search Hub — Consolidated Search Results",alt:"Actual Multi Search Hub consolidated results screenshot"}
+  };
+  const selected=new URLSearchParams(window.location.search).get("image");
+  const item=Object.prototype.hasOwnProperty.call(images,selected)?images[selected]:null;
+  if(!item){
+    document.getElementById("image-title").textContent="Graphic not found";
+    document.getElementById("full-image").hidden=true;
+    document.querySelector(".help").textContent="Use × Close to return to Multi Search Hub.";
+    return;
+  }
+  document.getElementById("image-title").textContent=item.title;
+  const img=document.getElementById("full-image");
+  img.src=item.src;
+  img.alt=item.alt;
+  document.title=item.title+" | Multi Search Hub";
+  img.addEventListener("error",function(){img.hidden=true;document.querySelector(".help").textContent="The image could not be loaded. Use × Close to return home.";});
+})();
+</script>
+</body>
+</html>
